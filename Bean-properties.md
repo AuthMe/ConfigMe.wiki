@@ -107,3 +107,20 @@ This will create a Country object with `getNeighbors()` containing a list of "Sw
 #### Restrictions
 - The generic type of a collection must always be present on the field, i.e. you cannot have a field `List<?> neighbors` or `List neighbors`. The specific type must be declared, e.g. `List<Country> neighbors`.
 - Fields with a type more specific than `List` or `Set` are not supported. For instance, e.g. `Iterable<String> neighbors`, `Collection<String>`, `Set<String>` are fine, but specific types such as `TreeSet<String>` are not.
+- You can declare collections of other bean types, e.g. `List<Country>` is possible. If an entry in the YML cannot be mapped to a `Country`, the entire entry is skipped. **TODO example**
+
+### Maps
+You can also use `Map` properties in your beans. Only maps with `String` as key are supported, e.g. `Map<String, Integer>` or `Map<String, Country>` are fine, but something like `Map<Integer, Country>` is not supported. Maps are useful when you want to support arbitrary keys in a section, e.g.:
+```yaml
+country:
+  name: Denmark
+  population: 123
+  neighbors:
+    sweden:
+      name: Sweden
+    norway:
+      name: Norway
+```
+Under `neighbors` you want to support any key that is defined. This is typically the most user-friendly way when you want to have a dynamic section of a bean type. In the Java code, this would look as follows:
+
+**TODO TODO **
