@@ -110,7 +110,7 @@ This will create a Country object with `getNeighbors()` containing a list of "Sw
 - You can declare collections of other bean types, e.g. `List<Country>` is possible. If an entry in the YML cannot be mapped to a `Country`, the entire entry is skipped. **TODO example**
 
 ### Maps
-You can also use `Map` properties in your beans. Only maps with `String` as key are supported, e.g. `Map<String, Integer>` or `Map<String, Country>` are fine, but something like `Map<Integer, Country>` is not supported. Maps are useful when you want to support arbitrary keys in a section, e.g.:
+You can also use `Map` properties in your beans. Only maps with `String` keys are supported, e.g. `Map<String, Integer>` or `Map<String, Country>` are fine, but something like `Map<Integer, Country>` is not supported. Maps are useful when you want to support arbitrary keys in a section, e.g.:
 ```yaml
 country:
   name: Denmark
@@ -122,5 +122,20 @@ country:
       name: Norway
 ```
 Under `neighbors` you want to support any key that is defined. This is typically the most user-friendly way when you want to have a dynamic section of a bean type. In the Java code, this would look as follows:
+```java
+public class Country {
+  private String name;
+  private int population;
+  private Map<String, Country> neighbors;
+}
 
-**TODO TODO **
+Country country = settingsManager.getProperty(Countries.COUNTRY);
+country.getNeighbors(); // Returns map with "sweden" and "norway"
+```
+If certain keys have a special meaning in your configuration, you should favor individual properties in your class rather than loading everything into a map. On the other hand, if you simply want to know about all of the keys used in a section, you can use a map as here.
+
+### Saving and loading
+You may observe some non-intuitive behavior when working with bean properties. A few points to be aware of:
+- Each time you call `SettingsManager#getProperty(BeanProperty)` a new bean object is constructed.
+- Changing properties on a returned bean will not be reflected when you save the configuration with the SettingsManager. Rather, you need to explicitly use `SettingsManager#setProperty(Property, Object)` before saving for the changes to be reflected.
+- You should not access subpaths of a bean with another property. E.g. if everything under "country" is mapped with a `Country` bean, don't define another property inside of that bean's path, such as "country.population". Updating the bean property's value may not always update the other property and you will experience inconsistencies.
