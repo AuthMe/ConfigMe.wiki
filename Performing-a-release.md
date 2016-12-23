@@ -3,7 +3,7 @@ Note to self on how to release the project.
 ### Preconditions
 - `gpg` command available on machine
 - gpg + Github SSH key known
-- Latest build successful
+- Latest build successful (on GitHub and [Xephi Jenkins](http://ci.xephi.fr/job/ConfigMe/))
 - No local changes
 
 ### Prepare release
@@ -21,3 +21,17 @@ If fails, `mvn release:rollback -P release`
 ### Project cleanup
 - Close Github milestone
 - Update version in README and add entry to changelog
+
+# Debugging
+### Check that SSH connection works
+https://help.github.com/articles/testing-your-ssh-connection/
+
+### Maven release plugin hangs when pushing
+Need to set some SSH variables manually: http://stackoverflow.com/a/3691730
+
+i.e. in C:\Programs...\Git\bin, execute `ssh-agent` and based on its output set the following variables:
+> set SSH_AUTH_SOCK=/tmp/ssh-LhiYjP7924/agent.7924
+> <br>set SSH_AGENT_PID=2792
+
+Afterwards need to reference the id_rsa file as well:
+> ssh-add "C:/Users/user/.ssh/id_rsa"
