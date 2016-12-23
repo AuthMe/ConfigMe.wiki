@@ -1,5 +1,14 @@
 ConfigMe allows you to use properties of a custom JavaBean class type.
 
+- [Introduction](#introduction)
+  - [JavaBeans](#javabeans)
+- [Error handling](#error-handling)
+- [Using beans within beans](#using-beans-within-beans)
+- [Collections](#collections)
+  - [Restrictions](#restrictions)
+- [Maps](#maps)
+- [Saving and loading](#saving-and-loading)
+
 # Introduction
 Let's look at an example.
 
