@@ -1,5 +1,6 @@
 Note to self on how to release the project.
 
+# Release process
 ### Preconditions
 - `gpg` command available on machine
 - gpg + Github SSH key known
@@ -21,6 +22,7 @@ If fails, `mvn release:rollback -P release`
 ### Project cleanup
 - Close Github milestone
 - Update version in README and add entry to changelog
+- Update known projects using ConfigMe – AuthMe, PerWorldInventory
 
 # Debugging
 ### Check that SSH connection works
@@ -35,3 +37,5 @@ i.e. in C:\Programs...\Git\bin, execute `ssh-agent` and based on its output set 
 
 Afterwards need to reference the id_rsa file as well:
 > ssh-add "C:/Users/user/.ssh/id_rsa"
+
+⚠️ Keep using the same console instance after doing this! This is on a per console basis.
