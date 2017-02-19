@@ -4,6 +4,7 @@ Note to self on how to release the project.
 ### Preconditions
 - `gpg` command available on machine
 - gpg + Github SSH key known
+- login details for ossrh repo in /.m2/settings.xml (must match repo ID of pom.xml)
 - Latest build successful (on GitHub and [Xephi Jenkins](http://ci.xephi.fr/job/ConfigMe/))
 - No local changes
 
