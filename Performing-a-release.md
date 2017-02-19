@@ -16,7 +16,11 @@ Note to self on how to release the project.
 - `mvn release:prepare -P release`
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
-If fails, `mvn release:rollback -P release`, delete remote branch (`git push origin :release`) and the checkout
+If fails: 
+- `mvn release:rollback -P release`
+- delete remote branch: `git push origin :release` 
+- delete the [release tag](https://github.com/AuthMe/ConfigMe/releases) if it was created
+- delete the local checkout
 
 ### Perform release
 - `mvn release:perform -P release`
