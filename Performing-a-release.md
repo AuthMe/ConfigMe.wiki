@@ -9,13 +9,15 @@ Note to self on how to release the project.
 - No local changes
 
 ### Prepare release
+- On new branch: `git checkout -b release` ; `git push --set-upstream origin release`
 - `mvn release:prepare -P release`
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
-If fails, `mvn release:rollback -P release`
+If fails, `mvn release:rollback -P release` and delete branch
 
 ### Perform release
 - `mvn release:perform -P release`
+- merge `release` branch into master, delete `release`
 
 ### Check release success
 - Check on https://oss.sonatype.org/#nexus-search;quick~ch.jalu
@@ -28,8 +30,9 @@ If fails, `mvn release:rollback -P release`
 # Debugging
 ### Check that SSH connection works
 https://help.github.com/articles/testing-your-ssh-connection/
+Make sure project is checked out with SSH url, otherwise change by executing `git remote set-url origin git@github.com:AuthMe/ConfigMe.git`
 
-### Maven release plugin hangs when pushing
+### Maven release plugin hangs when pushing (Windows)
 Need to set some SSH variables manually: http://stackoverflow.com/a/3691730
 
 i.e. in C:\Programs...\Git\bin, execute `ssh-agent` and based on its output set the following variables:
