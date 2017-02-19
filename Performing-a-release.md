@@ -8,16 +8,20 @@ Note to self on how to release the project.
 - Latest build successful (on GitHub and [Xephi Jenkins](http://ci.xephi.fr/job/ConfigMe/))
 - No local changes
 
+### Preparation
+- Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git`
+- Create new branch `git checkout -b release && git push --set-upstream origin release`
+
 ### Prepare release
-- On new branch: `git checkout -b release` ; `git push --set-upstream origin release`
 - `mvn release:prepare -P release`
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
-If fails, `mvn release:rollback -P release` and delete branch
+If fails, `mvn release:rollback -P release`, delete remote branch (`git push origin :release`) and the checkout
 
 ### Perform release
 - `mvn release:perform -P release`
 - merge `release` branch into master, delete `release`
+- delete project copy
 
 ### Check release success
 - Check on https://oss.sonatype.org/#nexus-search;quick~ch.jalu
