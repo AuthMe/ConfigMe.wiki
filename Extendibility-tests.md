@@ -1,2 +1,3 @@
 - add support for OptionalInt
 - export String values with single quotes
+- allow to export `null` values (to explicitly have `null` in the property file)
