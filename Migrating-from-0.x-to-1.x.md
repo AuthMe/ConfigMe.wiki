@@ -17,7 +17,7 @@ New:
 ```
 
 ## Renamings / interfaces
-Many classes now have their own interface (e.g. `Mapper`, `ConfigurationData`). Typically a builder class or a standard -Impl class exists to get instances of those types.
+Many classes now have their own interface (e.g. `SettingsManager`, `Mapper`, `ConfigurationData`). Typically a builder class or a standard -Impl class exists to get instances of those types.
 
 Among others, note also that `Property#getValue(PropertyResource)` is now `Property#determineValue(PropertyReader)`, and `ConfigurationDataBuilder#collectData` has been renamed to `createConfiguration`.
 
