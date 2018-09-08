@@ -22,7 +22,22 @@ Many classes now have their own interface (e.g. `SettingsManager`, `Mapper`, `Co
 Among others, please note also that some methods have been renamed: `Property#getValue(PropertyResource)` is now `Property#determineValue(PropertyReader)`, and `ConfigurationDataBuilder#collectData` has been renamed to `createConfiguration`.
 
 ## Export value
-TBD. :warning: 
+The `Property<T>` interface has a new method `Object toExportValue(T)`. This method should convert the value from the argument to a value suitable for exporting. The return value should be limited to `null`, String, boolean, any Number types as well as lists and maps of such types.
+
+Essentially it is the opposite of `Property#determineValue(Reader)`, which constructs the value of the property from values of rudimentary types from the reader. Consider the examples from EnumProperty (simplified for brevity):
+
+```java
+@Override
+protected MyEnum getFromReader(PropertyReader reader) {
+  String value = reader.getString(getPath());
+  return value == null ? null : MyEnum.valueOf(value);
+}
+
+@Override
+public Object toExportValue(MyEnum value) {
+  return value.name();
+}
+```
 
 ## Property resource / Configuration data
 In ConfigMe 0.x, the `PropertyResource` kept track of all properties' values. `ConfigurationData` only contained a list of all known properties and configured comments. Now, in ConfigMe 1.x, the responsibilities of `PropertyResource` have been reduced to providing a read-only `PropertyReader` (file reader) and to exporting property values. The values of the properties are now being managed by `ConfigurationData`.
