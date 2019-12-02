@@ -8,6 +8,7 @@ Note to self on how to release the project.
 - Latest build successful (on GitHub and [CodeMC Jenkins](https://ci.codemc.org/job/AuthMe/job/ConfigMe/))
 - Ensure that Javadoc can be generated without errors: `mvn javadoc:javadoc`
 - No local changes
+- Dependencies branch merged (or intentionally not)
 
 ### Preparation
 - Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git`
