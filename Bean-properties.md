@@ -1,4 +1,5 @@
-ConfigMe allows you to use properties of a custom JavaBean class type.
+ConfigMe allows you to use properties of a custom JavaBean class type. This is useful when you have
+more complicated structures that belong together as a whole, which you'd like to map onto one class.
 
 - [Introduction](#introduction)
   - [JavaBeans](#javabeans)
@@ -189,3 +190,8 @@ You may observe some non-intuitive behavior when working with bean properties. A
 - Each time you call `SettingsManager#getProperty(BeanProperty)` a new bean object is constructed.
 - Changing properties on a returned bean will not be reflected when you save the configuration with the SettingsManager. Rather, you need to explicitly use `SettingsManager#setProperty(Property, Object)` before saving for the changes to be reflected.
 - You should not access subpaths of a bean with another property. E.g. if everything under "country" is mapped with a `Country` bean, don't define another property inside of that bean's path, such as "country.population". Updating the bean property's value may not always update the other property and you will experience inconsistencies.
+
+# Real-life example
+[CommandSettingsHolder](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/commandconfig/CommandSettingsHolder.java),
+which declares a bean property of type
+[CommandConfig](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/commandconfig/CommandConfig.java)
