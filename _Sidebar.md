@@ -1,3 +1,5 @@
+[Home](Home)
+
 **Guide**
 1. [Introduction](Introduction)
 1. Getting started
@@ -11,7 +13,7 @@
 **Updating**
 1. [Migrating from 0.x to 1.x](Migrating-from-0.x-to-1.x)
 
----
+***
 **Development** (internal)
 1. [Extendibility tests](Extendibility-tests)
 1. [Performing a release](Performing-a-release)
