@@ -92,7 +92,7 @@ it would be a more elegant approach to declare an integer property and to have a
 ensures the value _could_ be represented with a Byte. Since the migration service is always called, it is guaranteed
 that we'll never retrieve any invalid value from the SettingsManager.
 
-# Custom later conversion
+# Later, manual conversion
 Similar to the _Custom validation_ approach, if you have elements that can be configured in a complicated way and
 [bean properties](Bean-properties) are not satisfactory, it may make sense to simply perform a conversion outside of
 ConfigMe based on the values that ConfigMe delivers. This way, you have full control on how simpler values are converted

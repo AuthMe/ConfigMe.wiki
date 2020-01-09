@@ -26,12 +26,14 @@ or to extend this class, instead of directly implementing the MigrationService i
 The need may arise to rename a property in the course of development (restructuring, typo fixing). For example, let's
 assume we have this property:
 ```java
-  public static final Property<Boolean> LOG_ERRORS = newProperty("system.logErrorOccurance", true);
+  public static final Property<Boolean> LOG_ERRORS =
+    newProperty("system.logErrorOccurance", true);
 ```
 D'oh!, we misspelled "occurrence"! (Don't worry, [we are not the first ones](https://youtu.be/JRfuAukYTKg?t=122).)
 So we fix it in the code:
 ```java
-  public static final Property<Boolean> LOG_ERRORS = newProperty("system.logErrorOccurrence", true);
+  public static final Property<Boolean> LOG_ERRORS =
+    newProperty("system.logErrorOccurrence", true);
 ```
 
 Unfortunately, if we use the PlainMigrationService, it means that the old value the user may have configured will be
@@ -40,11 +42,12 @@ using the method `moveProperty` which it conveniently provides:
 ```java
 public class MyMigrationService extends PlainMigrationService {
 
-    @Override
-    protected boolean performMigrations(PropertyReader reader, ConfigurationData configurationData) {
-        Property<Boolean> oldErrorLogProperty = newProperty("system.logErrorOccurance", true);
-        return moveProperty(oldErrorLogProperty, LOG_ERRORS, reader, configurationData);
-    }
+  @Override
+  protected boolean performMigrations(PropertyReader reader,
+                                      ConfigurationData configurationData) {
+    Property<Boolean> oldProperty = newProperty("system.logErrorOccurance", true);
+    return moveProperty(oldProperty, LOG_ERRORS, reader, configurationData);
+  }
 }
 ```
 
@@ -52,24 +55,25 @@ We simply provide the old property definition, the new one, and ConfigMe will de
 to a new one, provided there's no value at the new path. Let's see what `moveProperty` does:
 
 ```java
-    protected static <T> boolean moveProperty(Property<T> oldProperty, Property<T> newProperty,
-                                              PropertyReader reader, ConfigurationData configurationData) {
-        if (reader.contains(oldProperty.getPath())) {
-            if (!reader.contains(newProperty.getPath())) {
-                PropertyValue<T> value = oldProperty.determineValue(reader);
-                configurationData.setValue(newProperty, value.getValue());
-            }
-            return true;
-        }
-        return false;
+protected static <T> boolean moveProperty(Property<T> oldProperty, Property<T> newProperty,
+                                          PropertyReader reader, ConfigurationData configurationData) {
+  if (reader.contains(oldProperty.getPath())) {
+    if (!reader.contains(newProperty.getPath())) {
+      PropertyValue<T> value = oldProperty.determineValue(reader);
+      configurationData.setValue(newProperty, value.getValue());
     }
+    return true;
+  }
+  return false;
+}
 ```
 
 Line by line:
-1. Check with the reader whether we have a value at the old path. If not, we will `return false` – _nothing to do_.
+1. Check with the reader whether we have a value at the old path. If not, `false` is returned – nothing to migrate.
 1. Check with the reader whether we do NOT have a value at the new path. Otherwise, _nothing to do_. We don't want to
-   override the existing value, even if there is still a value at the old path. (But note that we still return `true`
-   in this case, signaling that the config file should be saved again so that we lose the entry for the old property!)
+   override the existing value, even if there is still a value at the old path. (But note that the method still returns
+   `true` in this case, signaling that the config file should be saved again. With a new write to the config file the
+   old path will be removed automatically.)
 1. If we have a value at the old path and no value at the new one, it's migration time! We query the old property for
    its value based on the reader, and we set exactly that to the new property on the configuration data. Note that if
    the value is invalid at the old path, the default value of the property will be taken.
@@ -78,13 +82,15 @@ Line by line:
 ## Old and new properties
 As an example, let's say we have a property that defines whether we have a dark or light mode in the application:
 ```java
-  public static final Property<Boolean> USE_LIGHT_MODE = newProperty("appearance.light", true);
+public static final Property<Boolean> USE_LIGHT_MODE =
+  newProperty("appearance.light", true);
 ```
 
 Now, we've improved the style mechanism and want to allow an adjustable brightness. We therefore remove the old property
 and replace it with a configurable double:
 ```java
-  public static final Property<Double> BRIGHTNESS_GRADIENT = newProperty("appearance.brightness", 1.0);
+public static final Property<Double> BRIGHTNESS_GRADIENT =
+  newProperty("appearance.brightness", 1.0);
 ```
 
 ## Migrating from old to new
@@ -95,18 +101,19 @@ way:
 ```java
 public class AppMigrationService extends PlainMigrationService {
 
-    @Override
-    protected boolean performMigrations(PropertyReader reader, ConfigurationData configurationData) {
-        if (!reader.contains(BRIGHTNESS_GRADIENT.getPath())) {
-            Boolean oldUseLightModeValue = reader.getBoolean("appearance.light");
-            if (oldUseLightModeValue != null) {
-                double newGradientValue = oldUseLightModeValue ? 1.0 : 0.0;
-                configurationData.setValue(BRIGHTNESS_GRADIENT, newGradientValue);
-            }
-            return MIGRATION_REQUIRED;
-        }
-        return NO_MIGRATION_NEEDED;
+  @Override
+  protected boolean performMigrations(PropertyReader reader,
+                                      ConfigurationData configurationData) {
+    if (!reader.contains(BRIGHTNESS_GRADIENT.getPath())) {
+      Boolean oldUseLightModeValue = reader.getBoolean("appearance.light");
+      if (oldUseLightModeValue != null) {
+        double newGradientValue = oldUseLightModeValue ? 1.0 : 0.0;
+        configurationData.setValue(BRIGHTNESS_GRADIENT, newGradientValue);
+      }
+      return MIGRATION_REQUIRED;
     }
+    return NO_MIGRATION_NEEDED;
+  }
 }
 ```
 

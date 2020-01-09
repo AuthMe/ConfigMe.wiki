@@ -9,6 +9,7 @@ more complicated structures that belong together as a whole, which you'd like to
   - [Restrictions](#restrictions)
 - [Maps](#maps)
 - [Saving and loading](#saving-and-loading)
+- [Real-life example](#real-life-example)
 
 # Introduction
 Let's look at an example.
@@ -183,13 +184,19 @@ public class Country {
 Country country = settingsManager.getProperty(Countries.COUNTRY);
 country.getNeighbors(); // Returns map with "sweden" and "norway"
 ```
-If certain keys have a special meaning in your configuration, you should favor individual properties in your class rather than loading everything into a map. On the other hand, if you simply want to know about all of the keys used in a section, you can use a map as shown here.
+If certain keys have a special meaning in your configuration, you should favor individual properties in your class
+rather than loading everything into a map. On the other hand, if you simply want to know about all of the keys used in
+a section, you can use a map as shown here.
 
 # Saving and loading
-You may observe some non-intuitive behavior when working with bean properties. A few points to be aware of:
-- Each time you call `SettingsManager#getProperty(BeanProperty)` a new bean object is constructed.
-- Changing properties on a returned bean will not be reflected when you save the configuration with the SettingsManager. Rather, you need to explicitly use `SettingsManager#setProperty(Property, Object)` before saving for the changes to be reflected.
-- You should not access subpaths of a bean with another property. E.g. if everything under "country" is mapped with a `Country` bean, don't define another property inside of that bean's path, such as "country.population". Updating the bean property's value may not always update the other property and you will experience inconsistencies.
+You may observe some non-intuitive behavior when working with bean properties.
+
+The value you retrieve from `SettingsManager#getProperty(BeanProperty)` will always be the same object as long as you
+don't reload. However, if you change the bean property, it makes sense to explicitly call `SettingsManager#setProperty`
+to make your intention clear and to future-proof it.
+
+As with other properties, remember that the settings manager might provide the default value to you! In such cases, you
+probably don't want to change the actual default value but make a copy of it first.
 
 # Real-life example
 [CommandSettingsHolder](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/commandconfig/CommandSettingsHolder.java),
