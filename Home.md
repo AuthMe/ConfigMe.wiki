@@ -7,7 +7,7 @@ Welcome to the ConfigMe wiki!
 1. Getting started
     1. [Short technical overview](Technical-overview)
     1. [Defining your properties](Defining-properties)
-    1. [Creating the settings manager](Creating-settings-manger)
+    1. [Creating the settings manager](Creating-settings-manager)
 1. [Bean properties](Bean-properties)
 1. [Custom property types](Custom-property-types)
 1. [Creating a migration service](Migration-service)
