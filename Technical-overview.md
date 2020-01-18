@@ -81,4 +81,4 @@ Navigation
 
 ||||
 |---|---|---|
-|« [Creating settings manager](Creating-settings-manager)|**Migration service**|[Bean properties](Bean-properties) »|
+|« [Introduction](Introduction)|**Technical overview**|[Defining properties](Defining-properties) »|
