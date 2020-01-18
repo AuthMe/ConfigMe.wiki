@@ -71,4 +71,4 @@ Navigation
 
 ||||
 |---|---|---|
-|« [Defining your properties](Defining-properties)|**Creating the settings manager**|[Migration service](Migration-service) »|
+|« [Defining properties](Defining-properties)|**The settings manager**|[Migration service](Migration-service) »|

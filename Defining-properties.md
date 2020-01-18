@@ -1,28 +1,17 @@
-Each configurable value is represented as a **property** in ConfigMe. As we saw in the
-[Technical Overview](Technical-overview), properties are defined as constants in classes that implement the
-`SettingsHolder` interface:
+Each configurable value is represented as a **property** in ConfigMe.
 
-```java
-public final class TitleConfig implements SettingsHolder {
-
-    public static final Property<String> TITLE_TEXT =
-        new StringProperty("title.text", "-Default-");
-
-    public static final Property<Integer> TITLE_SIZE =
-        new IntegerProperty("title.size", 10);
-
-    private TitleConfig() {
-        // prevent instantiation
-    }
-}
-```
-
-Your configuration's properties can be put into multiple settings holder classes.
+- [Defining properties](#defining-properties)
+- [Specifying comments](#specifying-comments)
+  - [On properties](#on-properties)
+  - [On sections](#on-sections)
+- [Available property types](#available-property-types)
+  - [Property hierarchy](#property-hierarchy)
 
 # Defining properties
-Properties are usually defined by statically imported methods of `PropertyInitializer`. Each property defines the path
-at which it's located in the configuration file, along with the default value to fall back to in case we can't build it
-from the configuration file.
+As we saw in the [Technical Overview](Technical-overview), properties are defined as constants in classes that implement
+the `SettingsHolder` interface. They're usually defined by statically imported methods of `PropertyInitializer`.
+Each property defines the path at which it's located in the configuration file, along with the default value to fall
+back to in case we can't build it from the configuration file.
 
 ```java
 import static ch.jalu.configme.properties.PropertyInitializer.newProperty;
@@ -47,6 +36,8 @@ title:
     text: '-Default-'
     size: 10
 ```
+
+Your configuration's properties can be put into multiple settings holder classes.
 
 # Specifying comments
 Comments can be specified for each property, as well as for any paths in between.
@@ -147,7 +138,7 @@ Specialized types:
 - InlineArrayProperty – property of array type stored in the resource as a string separated
   by a delimiter (comma, newline, ...)
 
-### Property hierarchy
+## Property hierarchy
 ![Property class hierarchy](http://jalu.ch/ext/configme/property_hierarchy_configme1_2_0.png)
 
 ---
@@ -155,4 +146,4 @@ Navigation
 
 ||||
 |---|---|---|
-|« [Technical overview](Technical-overview)|**Defining properties**|[Creating the settings manager](Creating-settings-manager) »|
+|« [Technical overview](Technical-overview)|**Defining properties**|[The settings manager](Settings-manager) »|

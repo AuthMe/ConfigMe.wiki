@@ -4,9 +4,6 @@ your application to interact with a user's configuration.
 
 The classes needed to create a settings manager are shown in the picture below.
 
- See the
-[architecture overview](Architecture-overview) for an in-depth discussion of all the classes.
-
 ![Class overview](https://jalu.ch/ext/configme/settingsmanager_initialization.png)
 
 Typically, you supply the classes that are marked in bold and green in the chart below to the `SettingsManagerBuilder`:
@@ -19,7 +16,7 @@ Typically, you supply the classes that are marked in bold and green in the chart
   instance, it can move a property from an old path to a newer one without losing the configured value. This will be
   discussed later on in [Migration service](Migration-service).
 
-An in-depth description of the classes is available at [Architecture overview](Architecture-overview).
+An in-depth description of the classes is available in the [technical documentation](Technical-documentation).
 
 ## Settings holder classes
 All properties that make up your configuration are defined in `SettingsHolder` classes. It's an interface that your

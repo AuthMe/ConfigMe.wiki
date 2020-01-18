@@ -5,11 +5,11 @@
 1. Getting started
     1. [Short technical overview](Technical-overview)
     1. [Defining your properties](Defining-properties)
-    1. [Creating the settings manager](Creating-settings-manager)
+    1. [The settings manager](Settings-manager)
 1. [Migration service](Migration-service)
 1. [Bean properties](Bean-properties)
 1. [Custom property types](Custom-property-types)
-1. [Architecture overview](Architecture-overview)
+1. [Technical-documentation](Technical-documentation)
 
 **Updating**
 1. [Migrating from 0.x to 1.x](Migrating-from-0.x-to-1.x)

@@ -2,6 +2,14 @@ As you develop your application, you may have to add, rename or modify propertie
 you can define a migration service that allows you to migrate old properties to newer representations without losing
 the user's values from the previous configuration.
 
+- [Using a migration service](#Using-a-migration-service)
+- [Checking that all properties are present](#checking-that-all-properties-are-present)
+- [Renaming a property](#renaming-a-property)
+- [Migrating a property to a different type](#migrating-a-property-to-a-different-type)
+- [Implementation examples](#implementation-examples)
+
+# Using a migration service
+
 The `MigrationService` is an interface with one method:
 
 ```java
@@ -143,13 +151,15 @@ public class AppMigrationService extends PlainMigrationService {
 Notice how similar the flow is from the `moveProperty` method we looked at previously. Most migrations have logic
 similar to this.
 
-## Implementation example
-The actual migration service we use in AuthMe is a good
-[complex real-life example](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/SettingsMigrationService.java).
+# Implementation examples
+- Complex real-life example:
+  [AuthMe's migration service](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/SettingsMigrationService.java)
+- Simpler Kotlin example:
+  [PerWorldInventory-kt migration service](https://github.com/EbonJaeger/perworldinventory-kt/blob/master/src/main/kotlin/me/ebonjaeger/perworldinventory/configuration/PwiMigrationService.kt)
 
 ---
 Navigation
 
 ||||
 |---|---|---|
-|« [Introduction](Introduction)|**Technical overview**|[Defining properties](Defining-properties) »|
+|« [The settings manager](Settings-manager)|**Migration service**|[Bean properties](Bean-properties) »|
