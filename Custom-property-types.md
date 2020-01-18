@@ -2,7 +2,7 @@ You can implement your own Property or PropertyType if you require additional ty
 This page shows you the different ways in which you can implement specific types for ConfigMe.
 
 # Constructing with PropertyBuilder
-If you need something like a custom array type or a "fluent" API to define custom values, it is worth to take a look
+If you need something like a custom array type or a "fluent" API to define custom values, it's worth having a look
 at the `PropertyBuilder` class.
 
 Examples:
@@ -52,7 +52,7 @@ new TypeBasedProperty<>("my.path", (byte) 3, new ByteType());
 Or, for convenience, create an extension of this class like `IntegerProperty` etc. for easier use.
 
 # Implementing (Base)Property
-You can also directly extend BaseProperty. In this case, you have to implement two methods which are almost identical
+You can also directly extend `BaseProperty`. In this case, two methods have to be implemented which are almost identical
 to the `PropertyType` methods we've seen above. The difference is that you get the `PropertyReader` directly instead
 of the value at the property's path, and you can override other methods of `BaseProperty` if so desired.
 
@@ -67,7 +67,8 @@ public class ByteProperty extends BaseProperty<Byte> {
     }
 
     @Override
-    protected Byte getFromReader(PropertyReader reader, ConvertErrorRecorder errorRecorder) {
+    protected Byte getFromReader(PropertyReader reader,
+                                 ConvertErrorRecorder errorRecorder) {
         Object value = reader.getObject(getPath());
         if (value instanceof Number) {
             return ((Number) value).byteValue();
@@ -89,16 +90,24 @@ also allow you to log some meaningful error.
 
 For example, if we implemented a `ByteProperty` but then kept having to cast it to an integer everywhere it's used,
 it would be a more elegant approach to declare an integer property and to have a check in the migration service that
-ensures the value _could_ be represented with a Byte. Since the migration service is always called, it is guaranteed
-that we'll never retrieve any invalid value from the SettingsManager.
+ensures that the value _could_ be represented with a Byte. Since the migration service is always called, it is
+guaranteed that we'll never retrieve any invalid value from the SettingsManager.
 
-# Later, manual conversion
-Similar to the _Custom validation_ approach, if you have elements that can be configured in a complicated way and
-[bean properties](Bean-properties) are not satisfactory, it may make sense to simply perform a conversion outside of
-ConfigMe based on the values that ConfigMe delivers. This way, you have full control on how simpler values are converted
-to your complicated structure. This can be especially interesting if you only need to use the complicated structure in
-one place in your code.
+# Conversion outside of ConfigMe
+Similar to the _Custom validation_ approach, in certain cases if you want to map values to a very specific type or with
+specific rules where [bean properties](Bean-properties) aren't satisfactory, it may make sense for you to perform this
+conversion outside of ConfigMe based on simpler properties that ConfigMe manages.
+
+This way, you have full control on how simpler values are converted to your complicated structure. This can be
+especially interesting if you only need to use the complicated structure in one place in your code.
 
 ### Quiz questions
 - In the export value methods, why is it OK to immediately call a method on the `value` without a null check?
 - In the export value methods, why is Byte#intValue called and not Byte#toString?
+
+---
+Navigation
+
+||||
+|---|---|---|
+|« [Bean properties](Bean-properties)|**Custom property types**|[Architecture overview](Architecture-overview) »|

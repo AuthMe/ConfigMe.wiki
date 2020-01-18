@@ -90,3 +90,10 @@ PropertyResource and passes to it the `ConfigurationData`, instructing it to sav
 to the resource.
 
 <!-- Further topics: PropertyValue, bean properties -->
+
+---
+Navigation
+
+||||
+|---|---|---|
+|« [Custom property types](Custom-property-types)|**Architecture overview**|[Home](Home) ∧|

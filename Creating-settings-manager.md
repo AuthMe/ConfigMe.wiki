@@ -2,6 +2,7 @@ After [defining the properties](Defining-properties) of your configuration, you 
 in order to load the user's config file and to interact with it. This is the only file you need to work with after
 you've created it.
 
+## Creating the settings manager
 We use the **SettingsManagerBuilder** to create a SettingsManager. The easiest way of creating a settings manager is
 to pass it the YAML file and to provide your settings holder classes, like so:
 ```java
@@ -15,7 +16,8 @@ SettingsManager settingsManager = SettingsManagerBuilder
 System.out.println("Title: " + settingsManager.getProperty(TitleConfig.TITLE_TEXT));
 ```
 
-When you create the settings manager, you can define the three components it delegates to:
+[As detailed before](Technical-overview), when you create the settings manager, you can define the three components
+it will make use of:
 - The property resource (or YAML file): handles reading and writing to the configuration file.
 - The settings holder classes: all properties that make up your configuration. If you need more control over how the
   ConfigurationData is created, you can provide a finished one with an alternative method on the builder.
@@ -25,13 +27,11 @@ When you create the settings manager, you can define the three components it del
   missing properties with their default value. Note that you can skip setting a migration service, in which case
   ConfigMe will never automatically write to the property resource.
 
-These components are detailed in the [Short technical overview](Technical-overview).
-
 ## Settings manager features
-### Get properties
+### Read a property
 Trivially, as seen in the example above, you read property's values using the settings manager.
 
-### Set properties
+### Change a property
 You can change the value of a property:
 ```java
 settingsManager.setProperty(TitleConfig.TITLE_TEXT, "New title");
@@ -42,7 +42,7 @@ not update the property resource! You need to call `settingsManager.save()` afte
 wanted in order for the changes to be reflected in the file! Otherwise the file is unchanged and you'll get the values
 from the file again when your application restarts.
 
-### Save to the resources
+### Save config
 Mentioned just above, `settingsManager.save()` saves all properties and their associated value to the property resource.
 Missing properties will be added (with their default value), comments are written as configured in the settings holder
 classes.
@@ -54,8 +54,8 @@ settingsManager.save();
 
 ### Reload settings
 You may also reload all settings from the property resource. This is basically the opposite of saving: ConfigMe will
-forget about all of its associated values and reload them from the property resource. It's a useful feature for your
-users for them to be able to reload the settings after they've modified their config file.
+forget about all of the property values it has in memory and will reload them from the property resource. It's a useful
+feature for your users to be able to reload the settings after they've modified their config file.
 
 ```java
 // Read from the file and set all properties according to it
@@ -63,5 +63,12 @@ settingsManager.reload();
 ```
 
 ## Further reading
-This page concludes the basic documentation about ConfigMe. Further topics can be read depending on interest; see
-the sidebar on the right.
+This page concludes the "Getting started" portion of the ConfigMe wiki. Further topics can be read depending on
+interest; see the sidebar on the right.
+
+---
+Navigation
+
+||||
+|---|---|---|
+|« [Defining your properties](Defining-properties)|**Creating the settings manager**|[Migration service](Migration-service) »|

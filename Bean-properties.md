@@ -12,9 +12,8 @@ more complicated structures that belong together as a whole, which you'd like to
 - [Real-life example](#real-life-example)
 
 # Introduction
-Let's look at an example.
+Let's look at an example. Given the following JavaBean class:
 
-Given the following JavaBean class:
 ```java
 public class Country {
   private String name;
@@ -46,7 +45,7 @@ neighbor:
   population: 9593000
 ```
 
-and a SettingsHolder class:
+and a `SettingsHolder` class:
 ```java
 public class Countries implements SettingsHolder {
   public static final Property<Country> COUNTRY =
@@ -57,7 +56,7 @@ public class Countries implements SettingsHolder {
 }
 ```
 
-If we set up a SettingsManager with the above yml file, we will get the following result:
+If we set up a SettingsManager with the above classes and yml file, we'll get the following result:
 ```java
 // Denmark
 String countryName = settingsManager.getProperty(Countries.COUNTRY).getName();
@@ -68,12 +67,17 @@ int neighborPop = neighbor.getPopulation(); // 9593000
 ```
 
 ## JavaBeans
-JavaBeans are simple Java classes with getters and setters. As you can see in the `Country` example, each property is private and has a getter and setter method with standard naming conventions. ConfigMe picks up on properties which have both a getter and a setter and will look in the YML file for those properties to build a bean object.
+JavaBeans are simple Java classes with getters and setters. As you can see in the `Country` example, each property is
+private and has a getter and setter method with standard naming conventions. ConfigMe picks up on properties which have
+both a getter and a setter and will look in the YML file for those properties to build a bean object.
 
 # Error handling
-As with all other properties, bean properties never resolve to `null`, i.e. when you do `settingsManager.getProperty(property)` it is guaranteed to never return `null`. If the contents in the YML file cannot be used to create a bean (e.g. because a field is missing), the default object passed to the constructor will be used.
+As with all other properties, bean properties never resolve to `null`, i.e. when you do
+`settingsManager.getProperty(property)` it is guaranteed to never return `null`. If the contents in the YML file cannot
+be used to create a bean (e.g. because a field is missing), the default value of the property is used.
 
-You can define a default value in your bean by assigning it directly to a field. For example, if the name of a country should be optional, we could assign it to an empty string at the beginning:
+You can define a default value in your bean by assigning it directly to a field. For example, if the name of a country
+should be optional, we could assign it to an empty string at the beginning:
 ```java
 public class Country {
   private String name = "";
@@ -83,7 +87,7 @@ public class Country {
 }
 ```
 
-Now if your YML reads something like:
+Now if your YML has something like:
 ```yml
 country:
   population: 1234
@@ -94,7 +98,8 @@ The Countries.COUNTRY property will resolve to a Country object that has an empt
 ConfigMe will never return a bean in which a field is `null`. If it does not succeed to set a field's value, the mapping is considered to have failed and the default object is used. It is therefore important to initialize fields as shown with the country name above if you don't want the absence of one field to make ConfigMe ignore all fields and use the default bean object provided on initialization.
 
 # Using beans within beans
-You can use other beans in any bean class. As an example, if we want to add the country's president to our configuration, we can create a `President` class:
+The JavaBean classes can use other JavaBean classes, recursively.
+As an example, if we want to add the country's president to our configuration, we can create a `President` class:
 ```java
 public class President {
   private String name;
@@ -104,7 +109,7 @@ public class President {
 }
 ```
 
-We can integrate this new class into the Country class:
+We can integrate this new class into the `Country` class:
 ```java
 public class Country {
   private String name;
@@ -132,7 +137,8 @@ System.out.println(country.getLeader().getName()); // Raimonds Vējonis
 ```
 
 # Collections
-You can use collections (such as List and Set) in your beans. For example, we can change the country class to contain a list of neighbors:
+You can use collections (such as List and Set) in your beans. For example, we can change the `Country` class to contain
+a list of neighbors:
 ```java
 public class Country {
   private String name;
@@ -154,11 +160,14 @@ country:
   - Germany
 ```
 
-This will create a Country object with `getNeighbors()` containing a list of "Sweden", "Norway", "Germany". Again, if this property should be optional, you can set `private List<String> neighbors = new ArrayList<>();` in the bean class.
+This will create a `Country` object with `getNeighbors()` containing a list of "Sweden", "Norway", "Germany". Again,
+if this property should be optional, you can set `private List<String> neighbors = new ArrayList<>();` in the bean class.
 
 ## Restrictions
-- The generic type of a collection must always be present on the field, i.e. you cannot have a field `List<?> neighbors` or `List neighbors`. There needs to be a specific type, such as `List<Country> neighbors`.
-- Fields with a type more specific than `List` or `Set` are not supported. For instance, `Iterable<String> neighbors`, `Collection<String>`, `Set<String>` are fine, but specific types such as `TreeSet<String>` are not.
+- The type argument of collections must always have a specific type on the fields of JavaBean classes, i.e. you cannot
+  have a field `List<?> neighbors` or `List neighbors`. It must have a specific type, such as `List<Country> neighbors`.
+- Fields with a type more specific than `List` or `Set` are not supported. For instance, `Iterable<String> neighbors`,
+  `Collection<String>`, `Set<String>` are fine, but specific types such as `TreeSet<String>` are not.
 - You can declare collections of other bean types, e.g. you can have a `List<Country>` field. If an entry in the YML cannot be mapped to a `Country`, the entire entry is skipped.
 
 # Maps
@@ -173,27 +182,30 @@ country:
     norway:
       name: Norway
 ```
-Under `neighbors` you want to support any key that is defined. This is typically the most user-friendly way when you want to have a dynamic section of a bean type. In the Java code, this would look as follows:
+Under `neighbors` you want to support any key that is defined. This is typically the most user-friendly way when you
+want to have a dynamic section of a bean type. For the above YML, your JavaBean has to be as follows:
 ```java
 public class Country {
   private String name;
   private int population;
   private Map<String, Country> neighbors = new HashMap<>();
+
+ // getters and setters for all three properties
 }
 
 Country country = settingsManager.getProperty(Countries.COUNTRY);
 country.getNeighbors(); // Returns map with "sweden" and "norway"
 ```
 If certain keys have a special meaning in your configuration, you should favor individual properties in your class
-rather than loading everything into a map. On the other hand, if you simply want to know about all of the keys used in
-a section, you can use a map as shown here.
+rather than loading everything into a map. Maps are convenient when you want to allow arbitrary keys which you don't
+know beforehand, as in this example.
 
 # Saving and loading
 You may observe some non-intuitive behavior when working with bean properties.
 
 The value you retrieve from `SettingsManager#getProperty(BeanProperty)` will always be the same object as long as you
-don't reload. However, if you change the bean property, it makes sense to explicitly call `SettingsManager#setProperty`
-to make your intention clear and to future-proof it.
+don't reload. However, if you change the bean property, it is recommended to explicitly call
+`SettingsManager#setProperty` to make your intention clear and to future-proof it.
 
 As with other properties, remember that the settings manager might provide the default value to you! In such cases, you
 probably don't want to change the actual default value but make a copy of it first.
@@ -202,3 +214,10 @@ probably don't want to change the actual default value but make a copy of it fir
 [CommandSettingsHolder](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/commandconfig/CommandSettingsHolder.java),
 which declares a bean property of type
 [CommandConfig](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/commandconfig/CommandConfig.java)
+
+---
+Navigation
+
+||||
+|---|---|---|
+|« [Migration service](Migration-service)|**Bean properties**|[Custom property types](Custom-property-types) »|

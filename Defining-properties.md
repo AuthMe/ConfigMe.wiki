@@ -3,7 +3,7 @@ Each configurable value is represented as a **property** in ConfigMe. As we saw 
 `SettingsHolder` interface:
 
 ```java
-public class TitleConfig implements SettingsHolder {
+public final class TitleConfig implements SettingsHolder {
 
     public static final Property<String> TITLE_TEXT =
         new StringProperty("title.text", "-Default-");
@@ -21,13 +21,13 @@ Your configuration's properties can be put into multiple settings holder classes
 
 # Defining properties
 Properties are usually defined by statically imported methods of `PropertyInitializer`. Each property defines the path
-at which it's located in the configuration file, along with the default value to fall back to in case it's not available
-in the configuration file.
+at which it's located in the configuration file, along with the default value to fall back to in case we can't build it
+from the configuration file.
 
 ```java
 import static ch.jalu.configme.properties.PropertyInitializer.newProperty;
 
-public class TitleConfig implements SettingsHolder {
+public final class TitleConfig implements SettingsHolder {
 
     public static final Property<String> TITLE_TEXT =
         newProperty("title.text", "-Default-");
@@ -44,18 +44,18 @@ public class TitleConfig implements SettingsHolder {
 This produces an initial YML configuration that looks as such:
 ```yml
 title:
-    text: '-Default-
+    text: '-Default-'
     size: 10
 ```
 
 # Specifying comments
-Comments can be specified for each property, as well as any paths in between.
+Comments can be specified for each property, as well as for any paths in between.
 
 ## On properties
 Comments are added to properties with the `@Comment` annotation:
 
 ```java
-public class TitleConfig implements SettingsHolder {
+public final class TitleConfig implements SettingsHolder {
 
     @Comment("The text the title will have")
     public static final Property<String> TITLE_TEXT =
@@ -101,7 +101,8 @@ public class TitleConfig implements SettingsHolder {
 
     @Override
     public void registerComments(CommentsConfiguration conf) {
-        conf.setComment("title", "This section defines the title that will be displayed");
+        conf.setComment("title",
+            "This section defines the title that will be displayed");
     }
 }
 ```
@@ -114,7 +115,7 @@ title:
     size: 10
 ```
 
-You can add a header of comments by setting comments for the path of empty string:
+You can define a comment header of the entire configuration file by setting comments for the path of empty string:
 ```java
     @Override
     public void registerComments(CommentsConfiguration conf) {
@@ -132,12 +133,26 @@ As a non-exhaustive list, the following property types are available:
 - Number properties (integer, double)
 - Boolean property
 - Enum property
-- [Bean property](Bean-properties) (map to a JavaBean)
+- [Bean property](Bean-properties) (map to a specific JavaBean class)
 
 Then, with a component type of any of the above:
 - List property
+- Set property
 - Map property (where the key type is always String and the value type is configurable)
 - Array property
+- Optional Property (wraps the given type into an `Optional`)
+
+Specialized types:
+- Lowercase string set property – `Set<String>` whose entries are changed to lowercase
+- InlineArrayProperty – property of array type stored in the resource as a string separated
+  by a delimiter (comma, newline, ...)
 
 ### Property hierarchy
 ![Property class hierarchy](http://jalu.ch/ext/configme/property_hierarchy_configme1_2_0.png)
+
+---
+Navigation
+
+||||
+|---|---|---|
+|« [Technical overview](Technical-overview)|**Defining properties**|[Creating the settings manager](Creating-settings-manager) »|
