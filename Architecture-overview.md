@@ -40,7 +40,7 @@ serve as _property definition_, which could be reused in multiple setting manage
 
 All extensions of `Property` should extend the class `BaseProperty`, which guarantees null safety. This is a core
 concept of ConfigMe (see [Introduction](Introduction)).
-A class hierarchy of existing Property implementations is available in [Defining properties](Definition-properties).
+A class hierarchy of existing Property implementations is available in [Defining properties](Defining-properties).
 
 ### Property types
 An extension of Property, `TypeBasedProperty`, takes a so-called `PropertyType`. Implement this interface for simple
