@@ -9,7 +9,7 @@
 1. [Migration service](Migration-service)
 1. [Bean properties](Bean-properties)
 1. [Custom property types](Custom-property-types)
-1. [Technical-documentation](Technical-documentation)
+1. [Technical documentation](Technical-documentation)
 
 **Updating**
 1. [Migrating from 0.x to 1.x](Migrating-from-0.x-to-1.x)

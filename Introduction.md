@@ -2,7 +2,7 @@ ConfigMe is a configuration management library with support for YAML that comes 
 In particular, it has the following features:
 
 - Lightweight and flexible (few dependencies, i.e. small JAR size)
-- Null-safe retrieval of values—no need to ever check for `null`s
+- Null-safe retrieval of values—no need to ever check for `null`
 - You can add comments to your config that will be kept
 - Easy to extend migration so your configuration can evolve without losing your user's settings
 - Possibility to reload the entire configuration from the file at any given time
@@ -13,8 +13,9 @@ In particular, it has the following features:
 - Configurations are read from a `PropertyResource` (e.g. the provided `YamlFileResource`), which abstracts reading and
   writing.
 - The property resource may be checked for completeness with the `MigrationService`, which allows you also to move
-  renamed properties or to remove obsolete ones. The `SettingsManager` unifies the members above. On creation, it
-  provokes a check by the migration service and allows the user to get property values from.
+  renamed properties or to remove obsolete ones.
+- The `SettingsManager` unifies the members above. On creation, it calls the migration service and allows you to get
+  and change property values.
 
 ## Short example
 We'll see the details later, but as a short example, you could have properties as such:

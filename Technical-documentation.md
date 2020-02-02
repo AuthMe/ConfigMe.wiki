@@ -94,7 +94,7 @@ the configuration should be saved again, or not. If so, `SettingsManager#save` i
 PropertyResource and passes to it the `ConfigurationData`, instructing it to save all of the configuration data's values
 to the resource.
 
-<!-- Further topics: PropertyValue, bean properties -->
+<!-- TODO Further topics: PropertyValue, bean properties -->
 
 ### Quiz questions
 - Instead of a YAML file, you want to store your configuration values in a SQL database. What interfaces/classes do

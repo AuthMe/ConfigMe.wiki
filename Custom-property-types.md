@@ -110,4 +110,4 @@ Navigation
 
 ||||
 |---|---|---|
-|« [Bean properties](Bean-properties)|**Custom property types**|[Technical-documentation](Technical-documentation) »|
+|« [Bean properties](Bean-properties)|**Custom property types**|[Technical documentation](Technical-documentation) »|

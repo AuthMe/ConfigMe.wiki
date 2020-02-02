@@ -2,7 +2,7 @@ As you develop your application, you may have to add, rename or modify propertie
 you can define a migration service that allows you to migrate old properties to newer representations without losing
 the user's values from the previous configuration.
 
-- [Using a migration service](#Using-a-migration-service)
+- [Using a migration service](#using-a-migration-service)
 - [Checking that all properties are present](#checking-that-all-properties-are-present)
 - [Renaming a property](#renaming-a-property)
 - [Migrating a property to a different type](#migrating-a-property-to-a-different-type)
@@ -21,7 +21,8 @@ The method is called by the settings manager and receives two arguments:
 - the modifiable `ConfigurationData`, with which we can modify the value of the properties.
 
 The `boolean` returned from the method indicates to the settings manager whether the configuration should be saved to
-the property resource.
+the property resource. `true` tells the migration service it needs to save the configuration, `false` signals that
+nothing needs to be done.
 
 You can pass your migration service to the settings manager builder:
 ```java
@@ -99,7 +100,7 @@ We see that it does the following:
 1. Check with the reader whether we do NOT have a value at the new path. If there is one, we don't do anything:
    we don't want to overwrite the existing value, even if there is still a value at the old path. (But note that the
    method still returns `true` in this case, signaling that the config file should be saved again. By writing to the
-   resource the old path will be removed automatically, since it's not part of the `ConfigurationData`.)
+   resource, the old path will be removed automatically, since it's not part of the `ConfigurationData`.)
 1. If we have a value at the old path and no value at the new one, it's migration time! We query the old property for
    its value based on the reader, and we set exactly that to the new property on the configuration data. Note that if
    the value is invalid at the old path, the default value of the property will be taken.
@@ -151,11 +152,17 @@ public class AppMigrationService extends PlainMigrationService {
 Notice how similar the flow is from the `moveProperty` method we looked at previously. Most migrations have logic
 similar to this.
 
+<!-- TODO removing deprecated properties -->
+
 # Implementation examples
 - Complex real-life example:
   [AuthMe's migration service](https://github.com/AuthMe/AuthMeReloaded/blob/master/src/main/java/fr/xephi/authme/settings/SettingsMigrationService.java)
 - Simpler Kotlin example:
   [PerWorldInventory-kt migration service](https://github.com/EbonJaeger/perworldinventory-kt/blob/master/src/main/kotlin/me/ebonjaeger/perworldinventory/configuration/PwiMigrationService.kt)
+
+### Quiz questions
+- Is it needed to save the configuration in the migration service if changes have been performed?
+- What happens if the migration service changes the configuration data but returns `false` from its main method?
 
 ---
 Navigation
