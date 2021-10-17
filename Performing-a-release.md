@@ -4,23 +4,23 @@ Note to self on how to release the project.
 ### Preconditions
 - `gpg` command available on machine
 - gpg + Github SSH key known
-- login details for ossrh repo in /.m2/settings.xml (must match repo ID of pom.xml)
+- Login details for ossrh repo and gpg key present in /.m2/settings.xml (must match repo ID of pom.xml)
 - Latest build successful (on GitHub and [CodeMC Jenkins](https://ci.codemc.org/job/AuthMe/job/ConfigMe/))
 - Ensure that Javadoc can be generated without errors: `mvn javadoc:javadoc`
 - No local changes
 - Dependencies branch merged (or intentionally not)
 
 ### Preparation
-- Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git`
+- Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git configme-release && cd configme-release`
 - Create new branch `git checkout -b release && git push --set-upstream origin release`
 
 ### Prepare release
 - `mvn release:prepare -P release`
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
-If fails: 
+If it failed:
 - `mvn release:rollback -P release`
-- delete remote branch: `git push origin :release` 
+- delete remote branch: `git push origin :<tag-name>` 
 - delete the [release tag](https://github.com/AuthMe/ConfigMe/releases) if it was created
 - delete the local checkout
 
@@ -30,14 +30,15 @@ If fails:
 - delete project copy
 
 ### Check release success
-- Check on https://oss.sonatype.org/#nexus-search;quick~ch.jalu
+- Check on https://oss.sonatype.org/#nexus-search;gav~ch.jalu~configme~~~
 
 ### Project cleanup
 - Close Github milestone
 - Update version in README and add entry to changelog
 - Update known projects using ConfigMe – AuthMe, PerWorldInventory
 
-# Debugging
+
+# Debugging (obsolete)
 ### Check that SSH connection works
 https://help.github.com/articles/testing-your-ssh-connection/
 Make sure project is checked out with SSH url, otherwise change by executing `git remote set-url origin git@github.com:AuthMe/ConfigMe.git`
