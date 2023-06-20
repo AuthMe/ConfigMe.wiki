@@ -13,7 +13,7 @@ Note to self on how to release the project.
 
 ### Preparation
 - Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git configme-release && cd configme-release`
- ** If this fails (access denied), probably the SSH key for GitHub is not properly set up. Do not clone with the https URL as it may create issues in the releasing process later on!
+ -- If this fails (access denied), probably the SSH key for GitHub is not properly set up. Do not clone with the https URL as it may create issues in the releasing process later on!
 - Not releasing from master? Run `git fetch && git switch other-branch`, otherwise go to next point
 - Create new branch `git checkout -b release && git push --set-upstream origin release`
 
