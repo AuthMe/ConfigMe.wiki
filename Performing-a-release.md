@@ -10,6 +10,8 @@ Note to self on how to release the project.
 - Ensure that Javadoc can be generated without errors: `mvn javadoc:javadoc`
 - No local changes
 - Dependencies branch merged (or intentionally not)
+- Check right Git author settings `git config user.name && git config user.email`
+  - Otherwise change them with `git config --global user.name ljacqu && git config --global user.email ljacqu@users.noreply.github.com`
 
 ### Preparation
 - Clone new copy: `git clone git@github.com:AuthMe/ConfigMe.git configme-release && cd configme-release`
