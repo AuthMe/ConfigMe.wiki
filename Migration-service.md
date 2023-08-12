@@ -65,7 +65,7 @@ So we fix it in the code:
 
 Unfortunately, if we use the PlainMigrationService, it means that the old value the user may have configured will be
 lost since the property now has a new path. However, we can easily rename properties by extending the
-PlainMigrationService and using the method `moveProperty` which it conveniently provides:
+PlainMigrationService and using the method `moveProperty` from `MigrationUtils`:
 ```java
 public class MyMigrationService extends PlainMigrationService {
 
