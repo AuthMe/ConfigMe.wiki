@@ -18,4 +18,5 @@
 ***
 **Development** (internal)
 1. [Extendibility tests](Extendibility-tests)
+1. [Integrators](Integrators)
 1. [Performing a release](Performing-a-release)
