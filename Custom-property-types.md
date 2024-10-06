@@ -3,11 +3,11 @@ This page shows you the different ways in which you can implement specific types
 
 # Constructing with PropertyBuilder
 If you need something like a custom array type or a "fluent" API to define custom values, it's worth having a look
-at the `PropertyBuilder` class.
+at the property builder classes `ArrayPropertyBuilder`, `CollectionPropertyBuilder` and `MapPropertyBuilder`.
 
 Examples:
 ```java
-Property<Long[]> property = new PropertyBuilder.ArrayPropertyBuilder<>(PrimitivePropertyType.LONG, Long[]::new)
+Property<Long[]> property = ArrayPropertyBuilder.arrayBuilder(NumberType.LONG.arrayType())
     .path("given.path")
     .defaultValue(5L, 11L, 23L)
     .build();
@@ -15,10 +15,10 @@ Property<Long[]> property = new PropertyBuilder.ArrayPropertyBuilder<>(Primitive
 Creates a Property which holds a Long array. The default value is an array with the values `{5, 11, 23}`.
 
 ```java
-MapProperty<Double> result = new PropertyBuilder.MapPropertyBuilder<>(PrimitivePropertyType.DOUBLE)
+MapProperty<Double> result = MapPropertyBuilder.mapBuilder(NumberType.DOUBLE)
     .path("the.path")
-    .defaultEntry("leet", 1337.0)
-    .defaultEntry("all", 411.0)
+    .addToDefaultValue("leet", 1337.0)
+    .addToDefaultValue("all", 411.0)
     .build();
 ```
 Creates a `Property<Map<String, Double>>` whose default value is a map with entries `{"leet" -> 1337.0, "all" -> 411.0}`
