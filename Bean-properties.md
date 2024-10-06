@@ -1,8 +1,8 @@
-ConfigMe allows you to use properties of a custom JavaBean class type. This is useful when you have
+ConfigMe allows you to use properties of a custom class, referred to as a bean. This is useful when you have
 more complicated structures that belong together as a whole, which you'd like to map onto one class.
 
 - [Introduction](#introduction)
-  - [JavaBeans](#javabeans)
+  - [Eligible bean types](#eligible-bean-types)
 - [Error handling](#error-handling)
 - [Using beans within beans](#using-beans-within-beans)
 - [Collections](#collections)
@@ -12,7 +12,7 @@ more complicated structures that belong together as a whole, which you'd like to
 - [Real-life example](#real-life-example)
 
 # Introduction
-Let's look at an example. Given the following JavaBean class:
+Let's look at an example. Given the following bean class:
 
 ```java
 public class Country {
@@ -66,10 +66,10 @@ Country neighbor = settingsManager.getProperty(Countries.NEIGHBOR);
 int neighborPop = neighbor.getPopulation(); // 9593000
 ```
 
-## JavaBeans
-JavaBeans are simple Java classes with getters and setters. As you can see in the `Country` example, each property is
-private and has a getter and setter method with standard naming conventions. ConfigMe picks up on properties which have
-both a getter and a setter and will look in the YML file for those properties to build a bean object.
+## Eligible bean types
+By default, ConfigMe supports any Java class that has a zero-args constructor as well as Java records.
+For a class with a zero-args constructor, all fields that are not `static` or `transient` are considered to be
+the class's properties.
 
 # Error handling
 As with all other properties, bean properties never resolve to `null`, i.e. when you do
@@ -98,7 +98,7 @@ The Countries.COUNTRY property will resolve to a Country object that has an empt
 ConfigMe will never return a bean in which a field is `null`. If it does not succeed to set a field's value, the mapping is considered to have failed and the default object is used. It is therefore important to initialize fields as shown with the country name above if you don't want the absence of one field to make ConfigMe ignore all fields and use the default bean object provided on initialization.
 
 # Using beans within beans
-The JavaBean classes can use other JavaBean classes, recursively.
+The bean classes can use other bean classes, recursively.
 As an example, if we want to add the country's president to our configuration, we can create a `President` class:
 ```java
 public class President {
@@ -126,14 +126,14 @@ country:
   name: 'Latvia'
   population: 1957000
   leader:
-    name: 'Raimonds Vējonis'
-    sinceYear: 2015
+    name: 'Edgars Rinkēvičs'
+    sinceYear: 2023
 ```
 
 This gives you the opportunity to look up the country's president in your code:
 ```java
 Country country = settingsManager.getProperty(Countries.COUNTRY);
-System.out.println(country.getLeader().getName()); // Raimonds Vējonis
+System.out.println(country.getLeader().getName()); // Edgars Rinkēvičs
 ```
 
 # Collections
@@ -164,11 +164,13 @@ This will create a `Country` object with `getNeighbors()` containing a list of "
 if this property should be optional, you can set `private List<String> neighbors = new ArrayList<>();` in the bean class.
 
 ## Restrictions
-- The type argument of collections must always have a specific type on the fields of JavaBean classes, i.e. you cannot
-  have a field `List<?> neighbors` or `List neighbors`. It must have a specific type, such as `List<Country> neighbors`.
+- If fields are collections or maps, they must be declared with a specific type argument, e.g. `List<Country> neighbors`
+  but not as `List<?> neighbors` or `List neighbors`.
 - Fields with a type more specific than `List` or `Set` are not supported. For instance, `Iterable<String> neighbors`,
   `Collection<String>`, `Set<String>` are fine, but specific types such as `TreeSet<String>` are not.
-- You can declare collections of other bean types, e.g. you can have a `List<Country>` field. If an entry in the YML cannot be mapped to a `Country`, the entire entry is skipped.
+- You can declare collections of other bean types, e.g. you can have a `List<Country>` field, where `Country` is 
+  another bean class. During the mapping process, if an entry in the YML cannot be constructed to a `Country`, the
+  entry will not be added to the collection.
 
 # Maps
 You can also use `Map` properties in your beans. Only maps with `String` keys are supported, e.g. `Map<String, Integer>` or `Map<String, Country>` are fine, but something like `Map<Integer, Country>` is not supported. Maps are useful when you want to support arbitrary keys in a section, e.g.:
@@ -183,7 +185,7 @@ country:
       name: Norway
 ```
 Under `neighbors` you want to support any key that is defined. This is typically the most user-friendly way when you
-want to have a dynamic section of a bean type. For the above YML, your JavaBean has to be as follows:
+want to have a dynamic section of a bean type. For the above YML, your bean has to be as follows:
 ```java
 public class Country {
   private String name;

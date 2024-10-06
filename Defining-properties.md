@@ -124,7 +124,7 @@ As a non-exhaustive list, the following property types are available:
 - Number properties (integer, double)
 - Boolean property
 - Enum property
-- [Bean property](Bean-properties) (map to a specific JavaBean class)
+- [Bean property](Bean-properties) (map to a specific Java class)
 
 Then, with a component type of any of the above:
 - List property
