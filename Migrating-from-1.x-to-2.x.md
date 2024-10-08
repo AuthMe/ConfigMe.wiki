@@ -10,14 +10,27 @@
 ## Other changes
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 
-## Bean mapper: leaf value handlers
+## Bean mapper
+General changes in `Mapper` (underlying converter of `BeanProperty`):
+
+- Getters and setters on bean classes are no longer relevant. The class's fields are taken as properties.
+  - Consequently, `@ExportName` can only be set on fields.
+  - To make ConfigMe ignore a field, add the `transient` modifier or add the new annotation `@Ignore`
+- Note that, as with regular properties, more conversions are now possible, e.g. a string `"3"` will be converted to the integer `3` for an int field.
+- Java records can be used a bean property types. (This is not recommended.)
+
+### Leaf value handlers
+If you don't override any `Mapper` behavior, you can skip this section.
+
 - `LeafValueHandler` has been split into `LeafValueHandler` and `MapperLeafType`. To support custom types in the bean mapper, you've had to implement your own `LeafValueHandler`. This is now being handled by a `MapperLeafType`. `LeafValueHandler` combines multiple `MapperLeafType` implementations. Previously, `LeafValueHandler` was doing both things via the same interface.
 - All default `LeafValueHandler` implementations that handled a specific type have changed and are mostly merged with the `PropertyType` implementations.
   - For example: BooleanLeafValueHandler (old) -> BooleanType (new); NumberLeafValueHandler (old) -> NumberType (new).
 
 TODO old/new code samples
 
-## Bean mapper misc
+### Misc
+If you don't override any `Mapper` behavior, you can skip this section.
+
 - Moved `MappingContext` to package `configme.beanmapper.context`
 - `TypeInformation` is no longer provided by ConfigMe, but it now uses `TypeInfo` from the library `ch.jalu.typeresolver`
 
