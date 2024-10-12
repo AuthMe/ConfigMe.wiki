@@ -18,6 +18,7 @@
 
 ***
 **Development** (internal)
+1. [Contributing](https://github.com/AuthMe/ConfigMe/blob/master/CONTRIBUTING.md)
 1. [Extensibility tests](Extendibility-tests)
 1. [Integrators](Integrators)
 1. [Performing a release](Performing-a-release)
