@@ -202,6 +202,16 @@ If certain keys have a special meaning in your configuration, you should favor i
 rather than loading everything into a map. Maps are convenient when you want to allow arbitrary keys which you don't
 know beforehand, as in this example.
 
+# Properties based on fields
+The properties of a bean are determined by the fields of the Java class. Fields that are `static` or `transient` are
+ignored by the mapper. An exception is thrown for `final` non-static fields. By default, the field name is used as
+property name in the YAML file. You can override it with the `@ExportName` annotation. Likewise, you can define fields
+to be ignored by setting `@IgnoreInMapping`.
+
+## Inheritance
+Your beans can extend from other classes. If a field in a parent class has the same name as in a child class, the
+parent's field is ignored and will not be set.
+
 # Saving and loading
 You may observe some non-intuitive behavior when working with bean properties.
 
