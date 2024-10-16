@@ -9,13 +9,15 @@
 
 ## Other changes
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
+- Constructor arguments in `Property` classes always start with the `String path`, then a type (if applicable), and the default value at the end. Some constructors have been changed to follow this order (e.g. `TypeBasedProperty`).
 
 ## Bean mapper
 General changes in `Mapper` (underlying converter of `BeanProperty`):
 
 - Getters and setters on bean classes are no longer relevant. The class's fields are taken as properties.
   - Consequently, `@ExportName` can only be set on fields.
-  - To make ConfigMe ignore a field, add the `transient` modifier or add the new annotation `@Ignore`
+  - To make ConfigMe ignore a field, add the `transient` modifier or add the new annotation `@IgnoreInMapping`
+  - The `@Transient` annotation is no longer supported. Use ConfigMe's `@IgnoreInMapping`.
 - Note that, as with regular properties, more conversions are now possible, e.g. a string `"3"` will be converted to the integer `3` for an int field.
 - Java records can be used a bean property types. (This is not recommended.)
 
