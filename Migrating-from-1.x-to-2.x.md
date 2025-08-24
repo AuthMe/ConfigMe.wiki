@@ -11,10 +11,10 @@
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - Constructor arguments in `Property` classes always start with the `String path`, then a type (if applicable), and the default value at the end. Some constructors have been changed to follow this order (e.g. `TypeBasedProperty`).
 
-## Bean mapper
-General changes in `Mapper` (underlying converter of `BeanProperty`):
+## Bean properties
+Changes to how beans are mapped and how their properties are determined:
 
-- Getters and setters on bean classes are no longer relevant. The class's fields are taken as properties.
+- Getters and setters on bean classes are no longer relevant. Only the fields of a bean class are now analyzed to determine the bean's properties.
   - Consequently, `@ExportName` can only be set on fields.
   - To make ConfigMe ignore a field, declare it as `transient` or add the new annotation `@IgnoreInMapping`.
   - The annotation `java.beans.Transient` is no longer supported. Use ConfigMe's `@IgnoreInMapping` instead.
@@ -35,9 +35,13 @@ TODO old/new code samples
 ### Bean definitions
 If you don't override any `Mapper` behavior, you can skip this section.
 
-In ConfigMe 1, the mapper calls `BeanDescriptionFactory` to get a bean's properties. In ConfigMe 2, the mapper uses
-a BeanDefinitionService to get a `BeanDefinition` object. The definition object collects bean properties from a
-`BeanPropertyExtractor`.
+In ConfigMe 1, the mapper calls `BeanDescriptionFactory` to get a bean's properties and then handles a lot of the bean's
+lifecycle within `MapperImpl` itself. In ConfigMe 2, the mapper uses a `BeanDefinitionService` to get a `BeanDefinition`
+object. So MapperImpl now has a BeanDefinitionService field and no longer a BeanDescriptionFactory. The definition
+object collects bean properties from a `BeanPropertyExtractor` (and BeanDefinitionService uses BeanDescriptionFactory
+internally with its new name—BeanPropertyExtractor).
+
+TODO: A diagram would help here
 
 In general, the package `ch.jalu.configme.beanmapper.propertydescription` has been renamed to `ch.jalu.configme.beanmapper.definition.properties`.
 Noteworthy classes involved in the introspection of a bean are the following:
@@ -49,7 +53,7 @@ Noteworthy classes involved in the introspection of a bean are the following:
 | —                                                   | c.j.c.b..definition.BeanDefinition                   | Description of a bean (e.g. how to create it) |
 | —                                                   | c.j.c.b..definition.BeanDefinitionService            | Provides bean definitions. Called by the mapper. |
 
-### Misc
+### Misc mapper internals
 If you don't override any `Mapper` behavior, you can skip this section.
 
 - Moved `MappingContext` to package `configme.beanmapper.context`
