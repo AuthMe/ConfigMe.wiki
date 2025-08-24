@@ -16,10 +16,12 @@ General changes in `Mapper` (underlying converter of `BeanProperty`):
 
 - Getters and setters on bean classes are no longer relevant. The class's fields are taken as properties.
   - Consequently, `@ExportName` can only be set on fields.
-  - To make ConfigMe ignore a field, add the `transient` modifier or add the new annotation `@IgnoreInMapping`
-  - The `@Transient` annotation is no longer supported. Use ConfigMe's `@IgnoreInMapping`.
+  - To make ConfigMe ignore a field, declare it as `transient` or add the new annotation `@IgnoreInMapping`.
+  - The annotation `java.beans.Transient` is no longer supported. Use ConfigMe's `@IgnoreInMapping` instead.
 - Note that, as with regular properties, more conversions are now possible, e.g. a string `"3"` will be converted to the integer `3` for an int field.
-- Java records can be used a bean property types. (This is not recommended.)
+- Java records can now also be used as bean property types. (This is not recommended.)
+
+You can skip all the following mapper subsections if you don't override `Mapper` or any of its components.
 
 ### Leaf value handlers
 If you don't override any `Mapper` behavior, you can skip this section.
@@ -29,6 +31,23 @@ If you don't override any `Mapper` behavior, you can skip this section.
   - For example: BooleanLeafValueHandler (old) -> BooleanType (new); NumberLeafValueHandler (old) -> NumberType (new).
 
 TODO old/new code samples
+
+### Bean definitions
+If you don't override any `Mapper` behavior, you can skip this section.
+
+In ConfigMe 1, the mapper calls `BeanDescriptionFactory` to get a bean's properties. In ConfigMe 2, the mapper uses
+a BeanDefinitionService to get a `BeanDefinition` object. The definition object collects bean properties from a
+`BeanPropertyExtractor`.
+
+In general, the package `ch.jalu.configme.beanmapper.propertydescription` has been renamed to `ch.jalu.configme.beanmapper.definition.properties`.
+Noteworthy classes involved in the introspection of a bean are the following:
+
+| Old name  (ConfigMe 1)                              | New name (ConfigMe 2)                                | Description |
+|-----------------------------------------------------|------------------------------------------------------| ----------- |
+| c.j.c.b.propertydescription.BeanPropertyDescription | c.j.c.b.definition.properties.BeanPropertyDefinition | Info about one property |
+| c.j.c.b.propertydescription.BeanDescriptionFactory  | c.j.c.b..definition.properties.BeanPropertyExtractor | Returns bean property definitions |
+| —                                                   | c.j.c.b..definition.BeanDefinition                   | Description of a bean (e.g. how to create it) |
+| —                                                   | c.j.c.b..definition.BeanDefinitionService            | Provides bean definitions. Called by the mapper. |
 
 ### Misc
 If you don't override any `Mapper` behavior, you can skip this section.
