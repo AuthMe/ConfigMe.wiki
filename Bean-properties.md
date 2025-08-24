@@ -205,12 +205,32 @@ know beforehand, as in this example.
 # Properties based on fields
 The properties of a bean are determined by the fields of the Java class. Fields that are `static` or `transient` are
 ignored by the mapper. An exception is thrown for `final` non-static fields. By default, the field name is used as
-property name in the YAML file. You can override it with the `@ExportName` annotation. Likewise, you can define fields
-to be ignored by setting `@IgnoreInMapping`.
+property name in the YAML file. You can override it with the `@ExportName` annotation.
+Additionally, you can tell ConfigMe to ignore fields by annotating them with `@IgnoreInMapping`.
 
 ## Inheritance
 Your beans can extend from other classes. If a field in a parent class has the same name as in a child class, the
-parent's field is ignored and will not be set.
+parent's field is ignored and will not be considered.
+
+More formally: ConfigMe collects all non-static fields of a bean class and its parents. If two fields have the same
+name, the lower one in the inheritance hierarchy wins. Annotations like `@ExportName` and `@IgnoreInMapping` are only
+applied after the initial collection, so a child class can un-ignore a field by redefining it:
+
+```java
+class Region {
+  private String name;
+  @IgnoreInMapping
+  private long surface;
+}
+
+class Country extends Region {
+  // Redefine field without @IgnoreInMapping so ConfigMe considers it
+  private long surface;
+}
+```
+
+It is not recommended to introduce fields with the same name as in a parent class as it can quickly become
+confusing to the reader.
 
 # Saving and loading
 You may observe some non-intuitive behavior when working with bean properties.
