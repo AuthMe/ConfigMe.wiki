@@ -68,7 +68,7 @@ int neighborPop = neighbor.getPopulation(); // 9593000
 
 ## Eligible bean types
 By default, ConfigMe supports any Java class that has a zero-args constructor as well as Java records.
-For a class with a zero-args constructor, all fields that are not `static` or `transient` are considered to be
+For a class with a zero-args constructor, all fields that are not `static` or `transient` are considered as
 the class's properties.
 
 # Error handling
@@ -207,6 +207,25 @@ The properties of a bean are determined by the fields of the Java class. Fields 
 ignored by the mapper. An exception is thrown for `final` non-static fields. By default, the field name is used as
 property name in the YAML file. You can override it with the `@ExportName` annotation.
 Additionally, you can tell ConfigMe to ignore fields by annotating them with `@IgnoreInMapping`.
+
+Example: saving an object of this class would produce the following YAML.
+```java
+class State {
+
+  public static final String NAME = "State";
+  private int step = 3;
+  @ExportName("process-canceled")
+  private boolean canceled = false;
+  @IgnoreInMapping
+  private String currentId = UUID.randomUUID();
+
+}
+```
+
+```yaml
+step: 3
+process-canceled: false
+```
 
 ## Inheritance
 Your beans can extend from other classes. If a field in a parent class has the same name as in a child class, the
