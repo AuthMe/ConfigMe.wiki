@@ -12,7 +12,7 @@
 1. [Technical documentation](Technical-documentation)
 
 **Updating**
-1. [Migrating from 1.x to 2.x](Migrating-from-0.x-to-1.x)
+1. [Migrating from 1.x to 2.x](Migrating-from-1.x-to-2.x)
 1. [Migrating from 0.x to 1.x](Migrating-from-0.x-to-1.x)
 1. [Changelog](https://github.com/AuthMe/ConfigMe/blob/master/CHANGELOG.md)
 
