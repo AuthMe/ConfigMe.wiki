@@ -67,8 +67,8 @@ int neighborPop = neighbor.getPopulation(); // 9593000
 ```
 
 ## Eligible bean types
-By default, ConfigMe supports any Java class that has a zero-args constructor as well as Java records.
-For a class with a zero-args constructor, all fields that are not `static` or `transient` are considered as
+By default, ConfigMe supports any Java class that has a no-arg constructor as well as Java records.
+For classes with a no-arg constructor, all fields that are not `static` or `transient` are considered as
 the class's properties.
 
 # Error handling
