@@ -8,8 +8,9 @@
 - Note: if a conversion fails for an element inside an array, list or similar, ConfigMe will consider the resource not to be "fully valid" in more cases than before. This means that the configuration file will be resaved in more scenarios than previously if you are using a migration service. This change makes the behavior more consistent and should not affect you; however, please don't hesitate to open an issue if you need clarifications.
 
 ## Other changes
-- `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - Constructor arguments in `Property` classes always start with the `String path`, then a type (if applicable), and the default value at the end. Some constructors have been changed to follow this order (e.g. `TypeBasedProperty`).
+- `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
+- `ConvertErrorRecorder` is now an interface. Use `ConvertErrorRecorderImpl` as its default implementation.
 
 ## Bean properties
 Changes to how beans are mapped and how their properties are determined:
