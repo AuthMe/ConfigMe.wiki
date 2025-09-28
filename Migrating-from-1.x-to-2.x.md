@@ -18,7 +18,7 @@
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - `ConvertErrorRecorder` is now an interface. Use `ConvertErrorRecorderImpl` as its default implementation.
 
-## Bean properties
+## Bean properties / mapper
 Changes to how beans are mapped and how their properties are determined:
 
 - Getters and setters on bean classes are no longer relevant. Only the fields of a bean class are now analyzed to
@@ -29,6 +29,7 @@ Changes to how beans are mapped and how their properties are determined:
 - Note that, as with regular properties, more conversions are now possible, e.g. a string `"3"` will be converted to
   the integer `3` for an int field.
 - Java records can now also be used as bean property types. (This is not recommended.)
+- `MapperImpl#RETURN_NULL` has been moved to `LeafValueHandler#RETURN_NULL`
 
 You can skip all the following mapper subsections if you don't override `Mapper` or any of its components.
 
