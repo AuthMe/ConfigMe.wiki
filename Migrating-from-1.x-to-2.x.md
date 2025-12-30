@@ -74,6 +74,7 @@ If you don't override any `Mapper` behavior, you can skip this section.
 - Moved `MappingContext` to package `configme.beanmapper.context`
 - `TypeInformation` is no longer provided by ConfigMe, but it now uses `TypeInfo` from the library `ch.jalu.typeresolver`
 - `MapperImpl#RETURN_NULL` has been moved to `LeafValueHandler#RETURN_NULL`
+  - If you used `unwrapReturnNull` from `MapperImpl`, the method is now available on `LeafValueHandler`
 
 ## Property builders
 The property builder implementations have been split and the methods for setting the default value have been changed as
@@ -99,3 +100,7 @@ TODO add old/new examples
 - TODO specify string behavior (#382)
 
 TODO add old/new examples
+
+## SettingsHolderClassValidator
+- The method `getAllFields` was replaced with `FieldUtils.getAllFields(clazz, false)` from
+  [jalu type resolver](https://github.com/ljacqu/JavaTypeResolver), a new dependency.
