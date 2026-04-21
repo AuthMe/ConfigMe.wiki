@@ -18,6 +18,15 @@
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - `ConvertErrorRecorder` is now an interface. Use `ConvertErrorRecorderImpl` as its default implementation.
 
+## Optional properties
+Optional properties are based on a property type rather than on another `Property` instance.
+
+- Old: `new OptionalProperty<>(new IntegerProperty("minWaitTime", 0))`
+- New: `new OptionalProperty<>("minWaitTime", NumberType.INTEGER)`
+
+If you've created OptionalProperty objects with PropertyInitializer methods, you should not encounter any
+breaking changes.
+
 ## Bean properties / mapper
 Changes to how beans are mapped and how their properties are determined:
 
