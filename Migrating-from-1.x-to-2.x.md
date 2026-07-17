@@ -5,15 +5,15 @@
 ## Property type changes
 - `PrimitivePropertyType` has been split to `BooleanType`, `NumberType` and `StringType`
 - Note: Strings are now converted to booleans/numbers if the representation matches, e.g. if String(`"4"`) is read from
-  a property resource for an int property, its value will be determined to be the integer `4`. ConfigMe 1.x discarded
-  String values for all boolean and number types.
+  a property resource for an integer property, its value will be determined to be the integer `4`. ConfigMe 1.x 
+  discarded  String values for all boolean and number types.
 - Note: if a conversion fails for an element inside an array, list or similar, ConfigMe will consider the resource not
   to be "fully valid" in more cases than before. This means that the configuration file will be resaved in more
   scenarios than previously if you are using a migration service. This change makes the behavior more consistent and
-  should not affect you; however, please don't hesitate to open an issue if you need clarifications.
+  should not affect you.
 
 ## Other changes
-- Constructor arguments in `Property` classes always start with the `String path`, then a type (if applicable), and the
+- Constructor arguments in `Property` classes always start with `String path`, then a type (if applicable), and the
   default value at the end. Some constructors have been changed to follow this order (e.g. `TypeBasedProperty`).
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - `ConvertErrorRecorder` is now an interface. Use `ConvertErrorRecorderImpl` as its default implementation.
@@ -24,7 +24,7 @@ Optional properties are based on a property type rather than on another `Propert
 - Old: `new OptionalProperty<>(new IntegerProperty("minWaitTime", 0))`
 - New: `new OptionalProperty<>("minWaitTime", NumberType.INTEGER)`
 
-If you've created OptionalProperty objects with PropertyInitializer methods, you should not encounter any
+If you've created OptionalProperty objects with methods from `PropertyInitializer`, you should not encounter any
 breaking changes.
 
 ## Bean properties / mapper
