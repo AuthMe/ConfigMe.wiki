@@ -18,6 +18,54 @@
 - `Utils` is renamed to `FileUtils`. Feel free to use the method(s) in `FileUtils`—it is part of the public API.
 - `ConvertErrorRecorder` is now an interface. Use `ConvertErrorRecorderImpl` as its default implementation.
 
+## Property resource
+### Path enumeration methods extracted to PathProvider
+The following methods from `PropertyResource` have been removed as not to force extending classes to
+implement the functionality, if it is not needed:
+- getKeys(boolean onlyLeafNodes)
+- getChildKeys(String path)
+
+The methods have been moved and renamed to `PathProvider`, which `YamlFileResource` (the default implementation
+of `PropertyResource`) now implements additionally. The methods are as follows:
+- getPaths()
+- getLeafPaths()
+- getChildPaths(String path)
+
+"Keys" renamed to "paths" because full paths like `"header.title.font"` are returned.
+
+Migration guide for callers:
+- old: PropertyResource.getKeys(false) -> new: PathProvider.getPaths()
+- old: PropertyResource.getKeys(true) -> new: PathProvider.getLeafPaths()
+- old: PropertyResource.getChildPaths(String) -> new: PathProvider.getChildPaths(String)
+
+### Casting methods (getString, getInt, ...) deprecated
+Methods `getString`, `getInt`, `getDouble`, `getBoolean` and `getList` have been deprecated and will be removed in
+the next release. Use a `Property` or `PropertyType` to read from a reader. Example:
+```java
+// ConfigMe 1.x (old)
+String oldPropertyValue = reader.getString("old.property.path");
+if (oldPropertyValue != null) {
+    // migrate to new enum property
+}
+```
+
+Instead, define a Property locally and load the value:
+```java
+// ConfigMe 2.x (new)
+Property<String> oldProperty = new StringProperty("old.property.path", "");
+PropertyValue<String> oldValue = oldProperty.determineValue(reader);
+if (value.isValidInResource()) {
+    // migrate oldValue.getValue() to new enum property    
+}
+```
+
+The deprecated methods use a `Property` under the hood. This means that values are converted in more cases than before:
+e.g. an integer `4` is returned as string `"4"` from `getString`, or a boolean `true` is returned from `getBoolean`
+for a string value of `"true"`. This was not the case in ConfigMe 1.0.
+
+### getObject deprecated
+Use `getValue` instead of `getObject` (changed to improve naming).
+
 ## Optional properties
 Optional properties are based on a property type rather than on another `Property` instance.
 
